@@ -1,0 +1,169 @@
+Organizations:
+  - &OrdererOrg
+    Name: OrdererOrg
+    ID: OrdererMSP
+    MSPDir: crypto-config/ordererOrganizations/relic.com/msp
+    Policies:
+      Readers:
+        Type: Signature
+        Rule: "OR('OrdererMSP.member')"
+      Writers:
+        Type: Signature
+        Rule: "OR('OrdererMSP.member')"
+      Admins:
+        Type: Signature
+        Rule: "OR('OrdererMSP.admin')"
+    OrdererEndpoints:
+      - orderer.relic.com:7050
+
+  - &MuseumA
+    Name: MuseumAMSP
+    ID: MuseumAMSP
+    MSPDir: crypto-config/peerOrganizations/museum-a.relic.com/msp
+    Policies:
+      Readers:
+        Type: Signature
+        Rule: "OR('MuseumAMSP.admin', 'MuseumAMSP.peer', 'MuseumAMSP.client')"
+      Writers:
+        Type: Signature
+        Rule: "OR('MuseumAMSP.admin', 'MuseumAMSP.client')"
+      Admins:
+        Type: Signature
+        Rule: "OR('MuseumAMSP.admin')"
+      Endorsement:
+        Type: Signature
+        Rule: "OR('MuseumAMSP.peer')"
+    AnchorPeers:
+      - Host: peer0.museum-a.relic.com
+        Port: 7051
+
+  - &MuseumB
+    Name: MuseumBMSP
+    ID: MuseumBMSP
+    MSPDir: crypto-config/peerOrganizations/museum-b.relic.com/msp
+    Policies:
+      Readers:
+        Type: Signature
+        Rule: "OR('MuseumBMSP.admin', 'MuseumBMSP.peer', 'MuseumBMSP.client')"
+      Writers:
+        Type: Signature
+        Rule: "OR('MuseumBMSP.admin', 'MuseumBMSP.client')"
+      Admins:
+        Type: Signature
+        Rule: "OR('MuseumBMSP.admin')"
+      Endorsement:
+        Type: Signature
+        Rule: "OR('MuseumBMSP.peer')"
+    AnchorPeers:
+      - Host: peer0.museum-b.relic.com
+        Port: 9051
+
+  - &Appraisal
+    Name: AppraisalMSP
+    ID: AppraisalMSP
+    MSPDir: crypto-config/peerOrganizations/appraisal.relic.com/msp
+    Policies:
+      Readers:
+        Type: Signature
+        Rule: "OR('AppraisalMSP.admin', 'AppraisalMSP.peer', 'AppraisalMSP.client')"
+      Writers:
+        Type: Signature
+        Rule: "OR('AppraisalMSP.admin', 'AppraisalMSP.client')"
+      Admins:
+        Type: Signature
+        Rule: "OR('AppraisalMSP.admin')"
+      Endorsement:
+        Type: Signature
+        Rule: "OR('AppraisalMSP.peer')"
+    AnchorPeers:
+      - Host: peer0.appraisal.relic.com
+        Port: 11051
+
+Capabilities:
+  Channel: &ChannelCapabilities
+    V2_0: true
+  Orderer: &OrdererCapabilities
+    V2_0: true
+  Application: &ApplicationCapabilities
+    V2_5: true
+
+Application: &ApplicationDefaults
+  Organizations:
+  Policies:
+    Readers:
+      Type: ImplicitMeta
+      Rule: "ANY Readers"
+    Writers:
+      Type: ImplicitMeta
+      Rule: "ANY Writers"
+    Admins:
+      Type: ImplicitMeta
+      Rule: "MAJORITY Admins"
+    LifecycleEndorsement:
+      Type: ImplicitMeta
+      Rule: "MAJORITY Endorsement"
+    Endorsement:
+      Type: ImplicitMeta
+      Rule: "MAJORITY Endorsement"
+  Capabilities:
+    <<: *ApplicationCapabilities
+
+Orderer: &OrdererDefaults
+  OrdererType: etcdraft
+  Addresses:
+    - orderer.relic.com:7050
+  EtcdRaft:
+    Consenters:
+      - Host: orderer.relic.com
+        Port: 7050
+        ClientTLSCert: crypto-config/ordererOrganizations/relic.com/orderers/orderer.relic.com/tls/server.crt
+        ServerTLSCert: crypto-config/ordererOrganizations/relic.com/orderers/orderer.relic.com/tls/server.crt
+  BatchTimeout: 1s
+  BatchSize:
+    MaxMessageCount: 10
+    AbsoluteMaxBytes: 99 MB
+    PreferredMaxBytes: 512 KB
+  Organizations:
+  Policies:
+    Readers:
+      Type: ImplicitMeta
+      Rule: "ANY Readers"
+    Writers:
+      Type: ImplicitMeta
+      Rule: "ANY Writers"
+    Admins:
+      Type: ImplicitMeta
+      Rule: "MAJORITY Admins"
+    BlockValidation:
+      Type: ImplicitMeta
+      Rule: "ANY Writers"
+
+Channel: &ChannelDefaults
+  Policies:
+    Readers:
+      Type: ImplicitMeta
+      Rule: "ANY Readers"
+    Writers:
+      Type: ImplicitMeta
+      Rule: "ANY Writers"
+    Admins:
+      Type: ImplicitMeta
+      Rule: "MAJORITY Admins"
+  Capabilities:
+    <<: *ChannelCapabilities
+
+Profiles:
+  RelicChannelGenesis:
+    <<: *ChannelDefaults
+    Orderer:
+      <<: *OrdererDefaults
+      Organizations:
+        - *OrdererOrg
+      Capabilities: *OrdererCapabilities
+    Application:
+      <<: *ApplicationDefaults
+      Organizations:
+        - *MuseumA
+        - *MuseumB
+        - *Appraisal
+      Capabilities: *ApplicationCapabilities

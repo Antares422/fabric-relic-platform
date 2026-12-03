@@ -1,0 +1,47 @@
+OrdererOrgs:
+  - Name: Orderer
+    Domain: relic.com
+    EnableNodeOUs: true
+    Specs:
+      - Hostname: orderer
+        SANS:
+          - localhost
+          - 127.0.0.1
+          - orderer.relic.com
+
+PeerOrgs:
+  - Name: MuseumA
+    Domain: museum-a.relic.com
+    EnableNodeOUs: true
+    Template:
+      Count: 1
+      SANS:
+        - localhost
+        - 127.0.0.1
+        - peer0.museum-a.relic.com
+    Users:
+      Count: 1
+
+  - Name: MuseumB
+    Domain: museum-b.relic.com
+    EnableNodeOUs: true
+    Template:
+      Count: 1
+      SANS:
+        - localhost
+        - 127.0.0.1
+        - peer0.museum-b.relic.com
+    Users:
+      Count: 1
+
+  - Name: Appraisal
+    Domain: appraisal.relic.com
+    EnableNodeOUs: true
+    Template:
+      Count: 1
+      SANS:
+        - localhost
+        - 127.0.0.1
+        - peer0.appraisal.relic.com
+    Users:
+      Count: 1

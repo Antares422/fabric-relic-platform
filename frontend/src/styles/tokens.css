@@ -1,0 +1,59 @@
+/* 严格对齐本地 design-systems/ibm/tokens.css 与 Carbon Design System (--cds-*) */
+:root {
+  --bg: #ffffff;
+  --surface: #f4f4f4;
+  --surface-hover: #e8e8e8;
+  --surface-warm: #edf5ff;
+  --fg: #161616;
+  --fg-2: #393939;
+  --muted: #525252;
+  --meta: #6f6f6f;
+  --border: #c6c6c6;
+  --border-soft: #e0e0e0;
+  --border-strong: #8d8d8d;
+
+  --accent: #0f62fe;
+  --accent-on: #ffffff;
+  --accent-hover: #0353e9;
+  --accent-active: #002d9c;
+  --accent-soft: #edf5ff;
+
+  --success: #198038;
+  --success-bg: #defbe6;
+  --warn: #8e6a00;
+  --warn-bg: #fcf4d6;
+  --danger: #da1e28;
+  --danger-hover: #b81921;
+  --danger-bg: #fff1f1;
+
+  --cds-shell-bg: #161616;
+  --cds-shell-hover: #262626;
+  --cds-shell-active: #393939;
+  --cds-shell-border: #393939;
+  --cds-shell-text: #f4f4f4;
+  --cds-shell-muted: #c6c6c6;
+
+  --cds-background: var(--bg);
+  --cds-layer-01: var(--surface);
+  --cds-layer-02: #ffffff;
+  --cds-field: #f4f4f4;
+  --cds-text-primary: var(--fg);
+  --cds-text-secondary: var(--fg-2);
+  --cds-button-primary: var(--accent);
+  --cds-button-primary-hover: var(--accent-hover);
+  --cds-button-primary-active: var(--accent-active);
+  --cds-button-secondary: #393939;
+  --cds-button-secondary-hover: #4c4c4c;
+  --cds-support-success: var(--success);
+  --cds-support-warning: var(--warn);
+  --cds-support-error: var(--danger);
+  --cds-focus: var(--accent);
+
+  --font-display: "IBM Plex Sans", "Helvetica Neue", "Noto Sans CJK SC", "PingFang SC", Arial, sans-serif;
+  --font-body: "IBM Plex Sans", "Helvetica Neue", "Noto Sans CJK SC", "PingFang SC", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", "SF Mono", Menlo, monospace;
+
+  --radius-none: 0px;
+  --container-max: 1440px;
+  --shell-height: 48px;
+}

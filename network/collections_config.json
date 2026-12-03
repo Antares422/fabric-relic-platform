@@ -1,0 +1,26 @@
+[
+  {
+    "name": "appraisalPrivateCollection",
+    "policy": "OR('AppraisalMSP.member')",
+    "requiredPeerCount": 0,
+    "maxPeerCount": 1,
+    "blockToLive": 0,
+    "memberOnlyRead": true,
+    "memberOnlyWrite": true,
+    "endorsementPolicy": {
+      "signaturePolicy": "OR('AppraisalMSP.peer')"
+    }
+  },
+  {
+    "name": "museumTransferPrivateCollection",
+    "policy": "OR('MuseumAMSP.member', 'MuseumBMSP.member')",
+    "requiredPeerCount": 0,
+    "maxPeerCount": 2,
+    "blockToLive": 0,
+    "memberOnlyRead": true,
+    "memberOnlyWrite": true,
+    "endorsementPolicy": {
+      "signaturePolicy": "OR('MuseumAMSP.peer', 'MuseumBMSP.peer')"
+    }
+  }
+]
